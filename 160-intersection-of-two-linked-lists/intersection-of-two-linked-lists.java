@@ -13,24 +13,39 @@ public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
         ListNode a = headA;
         ListNode b = headB;
-        while(a != b)
+        int lengthA = 0;
+        while(a != null)
         {
-            if(a != null)
+            lengthA++;
+            a = a.next;
+        }
+        int lengthB = 0;
+        while(b != null)
+        {
+            lengthB++;
+            b = b.next;
+        }
+        a =headA;
+        b =headB;
+        if(lengthA > lengthB)
+        {
+            int m = lengthA - lengthB;
+            for(int i =1;i<=m;i++)
             {
                 a = a.next;
             }
-            else
-            {
-               a = headB;
-            }
-            if(b != null)
+        }
+        else{
+            int m = lengthB - lengthA;
+            for(int i =1;i<=m;i++)
             {
                 b = b.next;
             }
-            else
-            {
-                b = headA;
-            }
+        }
+        while(a != b)
+        {
+            a = a.next;
+            b = b.next;
         }
         return a;
     }

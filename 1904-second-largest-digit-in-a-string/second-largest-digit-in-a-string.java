@@ -1,0 +1,24 @@
+class Solution {
+    public int secondHighest(String s) {
+        int first =  -1;
+        int secondlargest = -1;
+        for(int i =0 ;i<s.length();i++)
+        {
+            char ch = s.charAt(i);
+            if(!Character.isDigit(ch)) continue;
+            
+            int d = ch - '0';
+            if(d > first )
+            {
+                secondlargest = first ;
+                first = d;
+            }
+            else if(d < first  && d > secondlargest )
+            {
+                secondlargest = d;
+            }
+        }
+        return secondlargest;
+    }
+  
+}
